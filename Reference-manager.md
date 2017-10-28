@@ -3,8 +3,11 @@ Provide a web application that can be a basic version of a reference manager (li
 
 ### Team
 Jan Bílek
+
 Andrej Staruch
+
 David Šarman
+
 Lenka Šmitalová
 
 ### Class Diagram
