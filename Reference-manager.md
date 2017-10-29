@@ -8,6 +8,6 @@ David Šarman,
 Lenka Šmitalová
 
 ### Class Diagram
-![](https://github.com/honzabilek4/Reference-Manager/blob/master/docs/svg/Model__Class_0.svg)
+![](https://github.com/honzabilek4/Reference-Manager/blob/master/docs/png/Model__Class_0.png)
 ### User Diagram
 ![](https://github.com/honzabilek4/Reference-Manager/blob/master/docs/svg/Model1__Use%20case_1.svg)
