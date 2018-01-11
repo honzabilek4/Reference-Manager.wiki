@@ -15,20 +15,15 @@ normal | anna@user.cz | annaPassword | Basic YW5uYUB1c2VyLmN6OmFubmFQYXNzd29yZA=
 
 #### Example:
 ```json
-curl -i -X GET http://localhost:8080/pa165/rest/notes/1
+curl -i -H "Authorization: Basic YWRhbUB1c2VyLmN6OmFkYW1QYXNzd29yZA==" -X GET http://localhost:8080/pa165/rest/notes/1
 
 HTTP/1.1 200 OK
 { 
   "id": 1,
-  "text": "This highly anticipated new edition of the classic, Jolt Award-winning work has been thoroughly 
- updated to cover Java SE 5 and Java SE 6 features introduced since the first edition." 
+  "text": "This highly anticipated new edition of the classic, Jolt Award-winning work has been thoroughly updated to cover Java SE 5 and Java SE 6 features introduced since the first edition." 
 }
-
-POST /notes/create 
-{
-  "text": "text", 
-  "referenceId": 1
-}
+---
+curl -i --user adam@user.cz:adamPassword -H "Content-Type: application/json" --data '{"text": "text", "referenceId": 1}' -X POST http://localhost:8080/pa165/rest/notes/create
 
 HTTP/1.1 200 OK
 
