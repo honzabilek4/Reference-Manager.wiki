@@ -1,25 +1,36 @@
-### Service `/notes`
+## Service `/notes`
 * `GET /notes` - get all stored notes
 * `GET /notes/:id` - get note with given ID
 * `DELETE /notes/:id` - delete note with given ID
-* `POST /notes/add { "text": "text" }` - create a note
-* `PUT /notes/:id { "text": "text" }` - update existing note
+* `POST /notes/create { "text": "text", referenceId: NUM }` - create a note and assign it to reference
+* `PUT /notes/:id { "text": "text", referenceId: NUM }` - update existing note
 
 #### Example:
 ```json
 GET /notes/1
+
+HTTP/1.1 200 OK
 { 
   "id": 1,
   "text": "This highly anticipated new edition of the classic, Jolt Award-winning work has been thoroughly 
  updated to cover Java SE 5 and Java SE 6 features introduced since the first edition." 
 }
+
+POST /notes/create 
+{
+  "text": "text", 
+  "referenceId": 1
+}
+
+HTTP/1.1 200 OK
+
 ```
 
-### Service `/references`
+## Service `/references`
 * `GET /references` - get all stored references
 * `GET /references/:id` - get reference with given ID
 * `DELETE /references/:id` - delete reference with given ID
-* `POST /references/add { "title": "title", "authors": ["author1", "author2", "author3"], "venue": "venue", "pagesStart": NUM, "pagesEnd": NUM}` - create a reference
+* `POST /references/create { "title": "title", "authors": ["author1", "author2", "author3"], "venue": "venue", "pagesStart": NUM, "pagesEnd": NUM}` - create a reference
 * `PUT /references/:id { "title": "title", "authors": ["author1", "author2", "author3"], "venue": "venue", "pagesStart": NUM, "pagesEnd": NUM}` - update existing reference
 
 #### Example:
@@ -45,10 +56,38 @@ GET /references/1
   "pagesStart":110,
   "pagesEnd":152
 }
-```### Service `/tags`
+```
+## Service `/tags`
+* `GET /tags` - get all stored tags
+* `GET /tags/:id` - get tag with given ID
+* `DELETE /tags/:id` - delete tag with given ID
+* `POST /tags/create { "name": "title", "authors": ["author1", "author2", "author3"], "venue": "venue", "pagesStart": NUM, "pagesEnd": NUM}` - create a tag
+* `PUT /tags/:id { "title": "title", "authors": ["author1", "author2", "author3"], "venue": "venue", "pagesStart": NUM, "pagesEnd": NUM}` - update existing tag
 
-### Service `/users`
+#### Examples
+```
+GET /tags/1
+{
+  "id":1, 
+  "name": "School",
+  "references": [ 
+    {
+      "id": 1,
+      "title": "Effective Java",
+      "authors": [
+        "Joshua Bloch"
+      ],
+      "notes": [],
+      "venue": "USA",
+      "pagesStart":110,
+      "pagesEnd":152
+    }
+  ]
+}
 
-### Examples
-
-* `GET http://localhost:8080/pa165/rest/notes
+POST /tags/create
+{
+  "name": "New tag"
+}
+```
+## Service `/users`
