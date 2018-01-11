@@ -1,3 +1,11 @@
+REST is secured for logged in users. Example users:
+
+Role | Username | Password | Basic Auth Value Header
+--- | --- | --- | ---
+admin | adam@user.cz | adamPassword | Basic YWRhbUB1c2VyLmN6OmFkYW1QYXNzd29yZA==
+normal | kaja@user.cz | kajaPassword | Basic a2FqYUB1c2VyLmN6OmthamFQYXNzd29yZA==
+normal | anna@user.cz | annaPassword | Basic YW5uYUB1c2VyLmN6OmFubmFQYXNzd29yZA==
+
 ## Service `/notes`
 * `GET /notes` - get all stored notes
 * `GET /notes/:id` - get note with given ID
@@ -7,7 +15,7 @@
 
 #### Example:
 ```json
-GET /notes/1
+curl -i -X GET http://localhost:8080/pa165/rest/notes/1
 
 HTTP/1.1 200 OK
 { 
