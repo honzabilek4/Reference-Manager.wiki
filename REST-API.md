@@ -1,10 +1,12 @@
 # Table of Contents<a name="top">
+0. [Introduction](#introduction)
 1. [Notes](#notes)
 2. [References](#references)
 3. [Tags](#tags)
 4. [Users](#users)
 
-REST is secured for logged in users. Example users:
+## Introduction
+REST is secured only for logged in users. Sample users in application:
 
 Role | Username | Password | Basic Auth Value Header
 --- | --- | --- | ---
@@ -23,21 +25,25 @@ normal | anna@user.cz | annaPassword | Basic YW5uYUB1c2VyLmN6OmFubmFQYXNzd29yZA=
 #### Examples:
 ```
 curl --request GET \
+  --user adam@user.cz:adamPassword \
   --url http://localhost:8080/pa165/rest/notes
 ```
 
 ```
 curl --request GET \
+  --user adam@user.cz:adamPassword \
   --url http://localhost:8080/pa165/rest/notes/1
 ```
 
 ```
 curl --request DELETE \
+  --user adam@user.cz:adamPassword \
   --url http://localhost:8080/pa165/rest/notes/1
 ```
 
 ```
 curl --request POST \
+  --user adam@user.cz:adamPassword \
   --url http://localhost:8080/pa165/rest/notes/create \
   --header 'Content-Type: application/json' \
   --data '{ 
@@ -48,6 +54,7 @@ curl --request POST \
 
 ```
 curl --request PUT \
+  --user adam@user.cz:adamPassword \
   --url http://localhost:8080/pa165/rest/notes/1 \
   --header 'Content-Type: application/json' \
   --data '{ 
@@ -67,21 +74,25 @@ curl --request PUT \
 
 ```
 curl --request GET \
+  --user adam@user.cz:adamPassword \
   --url http://localhost:8080/pa165/rest/references
 ```
 
 ```
 curl --request GET \
+  --user adam@user.cz:adamPassword \
   --url http://localhost:8080/pa165/rest/references/1
 ```
 
 ```
 curl --request DELETE \
+  --user adam@user.cz:adamPassword \
   --url http://localhost:8080/pa165/rest/references/1
 ```
 
 ```
 curl --request POST \
+  --user adam@user.cz:adamPassword \
   --url http://localhost:8080/pa165/rest/references/create \
   --header 'Content-Type: application/json' \
   --data '{ 
@@ -97,6 +108,7 @@ curl --request POST \
 
 ```
 curl --request PUT \
+  --user adam@user.cz:adamPassword \
   --url http://localhost:8080/pa165/rest/references/1 \
   --header 'Content-Type: application/json' \
   --data '{ 
@@ -123,21 +135,25 @@ curl --request PUT \
 
 ```
 curl --request GET \
+  --user adam@user.cz:adamPassword \
   --url http://localhost:8080/pa165/rest/tags
 ```
 
 ```
 curl --request GET \
+  --user adam@user.cz:adamPassword \
   --url http://localhost:8080/pa165/rest/tags/1
 ```
 
 ```
 curl --request DELETE \
+  --user adam@user.cz:adamPassword \
   --url http://localhost:8080/pa165/rest/tags/1
 ```
 
 ```
 curl --request POST \
+  --user adam@user.cz:adamPassword \
   --url http://localhost:8080/pa165/rest/tags/create \
   --header 'Content-Type: application/json' \
   --data '{
@@ -150,6 +166,7 @@ curl --request POST \
 
 ```
 curl --request PUT \
+  --user adam@user.cz:adamPassword \
   --url http://localhost:8080/pa165/rest/tags/1 \
   --header 'Content-Type: application/json' \
   --data '{
@@ -162,6 +179,7 @@ curl --request PUT \
 
 ```
 curl --request PUT \
+  --user adam@user.cz:adamPassword \
   --url http://localhost:8080/pa165/rest/1/shareForUser/1 \
   --header 'Content-Type: application/json' \
   --data '{
@@ -171,6 +189,7 @@ curl --request PUT \
 
 ```
 curl --request PUT \
+  --user adam@user.cz:adamPassword \
   --url http://localhost:8080/pa165/rest/1/unshareForUser/1 \
   --header 'Content-Type: application/json' \
   --data '{
@@ -188,10 +207,12 @@ curl --request PUT \
 
 ```
 curl --request GET \
+  --user adam@user.cz:adamPassword \
   --url http://localhost:8080/pa165/rest/users
 ```
 
 ```
 curl --request GET \
+  --user adam@user.cz:adamPassword \
   --url http://localhost:8080/pa165/rest/users/1
 ```
