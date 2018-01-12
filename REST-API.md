@@ -226,11 +226,31 @@ curl --request GET \
 * `GET /import { "content": "BiBTeX entry", "tagID": NUM }`
 
 #### Examples
+curl --request POST \
+  --url http://localhost:8080/pa165/rest/import/ \
+  --header 'Content-Type: application/json' \
+  --data '{
+  "content": "@book{Roy Greenfeld2015, author = {Daniel Roy Greenfeld and Audrey Roy Greenfeld}, title = {Two Scoops of Django: Best Practices for Django 1.8}, publisher = {Two Scoops Press}, year = {2015}, edition = {Third Edition},  ISBN = {978-0981467344}," ,
+  "tagId": 1
+}
+'
 
-@@ Service `/export`<a name="export">
+## Service `/export`<a name="export">
 [Top](#top)
 
-* `GET /export/csv/:tagId`
-* `GET /export/bibtex/:tagId`
+* `GET /export/csv/:tagId` - export all references assigned to tag with given ID in csv format 
+* `GET /export/bibtex/:tagId` - export all references assigned to tag with given ID in BiBTeX format
 
 #### Examples
+
+```
+curl --request GET \
+  --user adam@user.cz:adamPassword \
+  --url http://localhost:8080/pa165/rest/export/csv/2
+```
+
+```
+curl --request GET \
+  --user adam@user.cz:adamPassword \
+  --url http://localhost:8080/pa165/rest/export/bibtex/2
+```
