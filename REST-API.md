@@ -4,6 +4,8 @@
 2. [References](#references)
 3. [Tags](#tags)
 4. [Users](#users)
+5. [Import](#import)
+6. [Export](#export)
 
 ## Introduction
 REST is secured only for logged in users. Sample users in application:
@@ -67,8 +69,8 @@ curl --request PUT \
 * `GET /references` - get all stored references
 * `GET /references/:id` - get reference with given ID
 * `DELETE /references/:id` - delete reference with given ID
-* `POST /references/create { "title": "title", "authors": ["author1", "author2", "author3"], "venue": "venue", "pagesStart": NUM, "pagesEnd": NUM}` - create a reference
-* `PUT /references/:id { "title": "title", "authors": ["author1", "author2", "author3"], "venue": "venue", "pagesStart": NUM, "pagesEnd": NUM}` - update existing reference
+* `POST /references/create { "title": "title", "authors": ["author1", "author2", "author3"], "venue": "venue", "pagesStart": NUM, "pagesEnd": NUM, "userId": NUM}` - create a reference
+* `PUT /references/:id { "title": "title", "authors": ["author1", "author2", "author3"], "venue": "venue", "pagesStart": NUM, "pagesEnd": NUM, "userId": NUM}` - update existing reference
 
 #### Example:
 
@@ -102,7 +104,8 @@ curl --request POST \
   ],
   "venue":" Káčer Donald", 
   "pagesStart": 42,
-  "pagesEnd": 47
+  "pagesEnd": 47,
+  "userId": 1
 }'
 ```
 
@@ -118,7 +121,8 @@ curl --request PUT \
   ],
   "venue":"Mickey Mouse", 
   "pagesStart": 9,
-  "pagesEnd": 11
+  "pagesEnd": 11,
+  "userId": 1
 }'
 ```
 
@@ -216,3 +220,17 @@ curl --request GET \
   --user adam@user.cz:adamPassword \
   --url http://localhost:8080/pa165/rest/users/1
 ```
+
+## Service `/import`<a name="import">
+[Top](#top)
+* `GET /import { "content": "BiBTeX entry", "tagID": NUM }`
+
+#### Examples
+
+@@ Service `/export`<a name="export">
+[Top](#top)
+
+* `GET /export/csv/:tagId`
+* `GET /export/bibtex/:tagId`
+
+#### Examples
