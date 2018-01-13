@@ -226,6 +226,7 @@ curl --request GET \
 * `GET /import { "content": "BiBTeX entry", "tag": {"name": "name_of_the_tag", "referencesId": [ NUM1, NUM2,...] } }`
 
 #### Examples
+```
 curl --request POST \
   --user adam@user.cz:adamPassword \
   --url http://localhost:8080/pa165/rest/import/ \
@@ -238,7 +239,7 @@ curl --request POST \
   }
 }
 '
-
+```
 ## Service `/export`<a name="export">
 [Top](#top)
 
