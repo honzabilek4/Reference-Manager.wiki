@@ -223,15 +223,19 @@ curl --request GET \
 
 ## Service `/import`<a name="import">
 [Top](#top)
-* `GET /import { "content": "BiBTeX entry", "tagID": NUM }`
+* `GET /import { "content": "BiBTeX entry", "tag": {"name": "name_of_the_tag", "referencesId": [ NUM1, NUM2,...] } }`
 
 #### Examples
 curl --request POST \
+  --user adam@user.cz:adamPassword \
   --url http://localhost:8080/pa165/rest/import/ \
   --header 'Content-Type: application/json' \
   --data '{
-  "content": "@book{Roy Greenfeld2015, author = {Daniel Roy Greenfeld and Audrey Roy Greenfeld}, title = {Two Scoops of Django: Best Practices for Django 1.8}, publisher = {Two Scoops Press}, year = {2015}, edition = {Third Edition},  ISBN = {978-0981467344}," ,
-  "tagId": 1
+  "content": "@misc{the_pilgrimage,\n\ttitle = \"The Pilgrimage\",\n\tauthor = \"Paulo Coelho\",\n\tpages = \"34--67\",\n\taddress = \"Brazil\"\n}\n\n@misc{lord_of_the_rings,\n\ttitle = \"Lord of the Rings\",\n\tauthor = \"J. R. R. Tolkien\",\n\taddress = \"UK\"\n}" ,
+  "tag": {
+  	"name": "new-tag",
+  	"referencesId": []
+  }
 }
 '
 
